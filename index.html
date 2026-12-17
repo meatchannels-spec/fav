@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>fuckass videos</title>
+  <meta name="theme-color" content="#0b0b12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="fuckass" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ BEGINSCHERM ============ -->
+  <section id="start" class="start">
+    <!-- Zet je eigen foto in img/start.jpg -->
+    <div class="start-photo" style="background-image:url('img/start.jpg')"></div>
+    <div class="start-shade"></div>
+    <div class="start-content">
+      <div class="start-streak" id="startStreak"></div>
+      <h1 class="start-title">fuckass<br><span>videos</span></h1>
+      <button id="playBtn" class="play-btn" aria-label="Start">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <p class="start-sub" id="startSub">tik om te beginnen</p>
+    </div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <main id="app" class="app hidden">
+
+    <!-- Bovenbalk -->
+    <header class="topbar">
+      <div class="lvl">
+        <div class="lvl-badge" id="lvlBadge">1</div>
+        <div class="lvl-bar"><div class="lvl-fill" id="lvlFill"></div></div>
+      </div>
+      <div class="streak-pill" id="streakPill">🔥 <b id="streakNum">0</b></div>
+    </header>
+
+    <!-- ===== HOME ===== -->
+    <section class="tab active" id="tab-home">
+      <div class="today">
+        <div class="today-head">
+          <div>
+            <p class="eyebrow" id="todayDate">vandaag</p>
+            <h2>Dagdoelen</h2>
+          </div>
+          <div class="ring" id="todayRing">
+            <svg viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15.9"/><circle class="ring-fg" id="ringFg" cx="18" cy="18" r="15.9"/></svg>
+            <span id="ringTxt">0/5</span>
+          </div>
+        </div>
+        <p class="must-line" id="mustLine"></p>
+        <p class="data-note" id="goalSource"></p>
+        <ul class="goals" id="goalList"></ul>
+        <button class="ghost-btn" id="addGoalBtn">+ eigen actie toevoegen</button>
+      </div>
+
+      <div class="road-head">
+        <h2>De weg naar Zweden</h2>
+        <p class="muted" id="roadSummary">Scroll naar beneden. Onderaan staat het huisje.</p>
+        <button class="ghost-btn" id="jumpBtn">📍 Spring naar waar ik nu ben</button>
+      </div>
+      <div class="road" id="road">
+        <div class="road-line"><div class="road-fill" id="roadFill"></div></div>
+        <div id="roadNodes"></div>
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="tab" id="tab-stats">
+      <div class="stats-head">
+        <h2>Live stats</h2>
+        <button class="icon-btn" id="refreshBtn" aria-label="Vernieuwen">⟳</button>
+      </div>
+      <p class="data-note" id="statsStatus">Nog niet gekoppeld.</p>
+
+      <div class="kpis">
+        <div class="kpi"><p>Abonnees</p><b id="kSubs">–</b><small id="kSubsDelta"></small></div>
+        <div class="kpi"><p>Kijkuren (12 mnd)</p><b id="kHours">–</b><small>doel 4.000</small></div>
+        <div class="kpi"><p>Views totaal</p><b id="kShorts">–</b><small>hele kanaal</small></div>
+        <div class="kpi"><p>Verdiend totaal</p><b id="kMoney">–</b><small>doel €200.000</small></div>
+      </div>
+
+      <div class="card">
+        <h3>Monetization</h3>
+        <div class="ypp" id="yppBox"></div>
+      </div>
+
+      <div class="card">
+        <h3>Views per dag (28 d)</h3>
+        <div class="bars" id="dailyBars"><p class="muted small">Komt zodra je met Google bent ingelogd.</p></div>
+      </div>
+
+      <div class="card">
+        <h3>Laatste uploads</h3>
+        <ul class="vids" id="vidList"><li class="muted small">Nog geen data.</li></ul>
+      </div>
+
+      <div class="card">
+        <h3>Geld binnen?</h3>
+        <p class="muted small">AdSense, sponsor, merch: alles telt. Elke euro schuift je dichter naar Zweden.</p>
+        <div class="row">
+          <input type="number" inputmode="decimal" id="moneyInput" placeholder="€ bedrag" />
+          <button class="main-btn" id="moneyAdd">+ toevoegen</button>
+        </div>
+        <ul class="money-log" id="moneyLog"></ul>
+      </div>
+
+      <details class="card settings">
+        <summary>Koppelen & instellingen</summary>
+        <label>YouTube API key <small>(publieke stats)</small>
+          <input id="setKey" placeholder="AIza..." autocomplete="off" /></label>
+        <label>Kanaal handle
+          <input id="setHandle" placeholder="@YTLuma" /></label>
+        <label>Google OAuth Client ID <small>(kijkuren, inkomsten)</small>
+          <input id="setClient" placeholder="xxxx.apps.googleusercontent.com" autocomplete="off" /></label>
+        <div class="row">
+          <button class="main-btn" id="saveSettings">Opslaan</button>
+          <button class="ghost-btn" id="loginBtn">Inloggen met Google</button>
+        </div>
+        <hr />
+        <p class="muted small">Handmatig bijwerken (als je nog niet gekoppeld bent):</p>
+        <label>Abonnees <input type="number" id="manSubs" /></label>
+        <label>Kijkuren 12 mnd <input type="number" id="manHours" /></label>
+        <button class="main-btn" id="saveManual">Handmatig opslaan</button>
+        <hr />
+        <div class="row">
+          <button class="ghost-btn" id="exportBtn">Backup downloaden</button>
+          <label class="ghost-btn file-btn">Backup terugzetten<input type="file" id="importFile" accept="application/json" hidden /></label>
+        </div>
+        <label class="toggle"><input type="checkbox" id="setSound" checked /> Geluid</label>
+        <label class="toggle"><input type="checkbox" id="setHaptic" checked /> Trillen</label>
+      </details>
+    </section>
+
+    <!-- ===== DOEL ===== -->
+    <section class="tab" id="tab-goal">
+      <div class="dream">
+        <label class="dream-photo" id="dreamPhoto">
+          <span class="dream-hint">Tik om een foto van jouw huisje te kiezen</span>
+          <input type="file" accept="image/*" id="dreamFile" hidden />
+        </label>
+        <div class="dream-body">
+          <p class="eyebrow">het doel</p>
+          <h2>Huisje in Zweden</h2>
+          <p class="muted">met een kas, en de vrijheid om te studeren</p>
+          <div class="big-money"><span id="dreamHave">€0</span> <small>/ €200.000</small></div>
+          <div class="bar"><div class="bar-fill" id="dreamBar"></div></div>
+          <p class="muted small" id="dreamLeft"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Waar het geld heen gaat</h3>
+        <ul class="parts" id="partList"></ul>
+        <button class="ghost-btn" id="addPart">+ onderdeel</button>
+      </div>
+
+      <div class="card codes">
+        <h3>Mijn codes</h3>
+        <ol id="codeList"></ol>
+      </div>
+
+      <div class="card journal">
+        <div class="journal-head">
+          <h3>Dagboek</h3>
+          <span class="pill" id="journalStreak">✍️ 0</span>
+        </div>
+        <p class="muted small" id="journalPrompt"></p>
+        <textarea id="journalText" rows="6" placeholder="Waar sta ik vandaag? Wat heb ik gedaan? Wat wil ik?"></textarea>
+        <button class="main-btn wide" id="journalSave">Opslaan (+25 XP)</button>
+        <ul class="entries" id="entryList"></ul>
+      </div>
+    </section>
+
+    <!-- ===== PLAN ===== -->
+    <section class="tab" id="tab-plan">
+      <div class="today">
+        <p class="eyebrow" id="sprintWeek">week 1</p>
+        <h2 id="sprintName">Sprint 1</h2>
+        <p class="muted small" id="sprintFocus"></p>
+        <div class="bar"><div class="bar-fill" id="sprintBar"></div></div>
+      </div>
+
+      <div class="card">
+        <h3>Weekdoelen (MOET)</h3>
+        <div id="weekBox"></div>
+      </div>
+
+      <div class="card">
+        <h3>Weekritme</h3>
+        <p class="muted small" id="schedInfo"></p>
+        <ul class="weekplan" id="weekPlan"></ul>
+        <label class="toggle"><input type="checkbox" id="setSchool" checked /> School-doel op schooldagen (huiswerk eerst)</label>
+      </div>
+
+      <div class="card rules">
+        <h3>De regels</h3>
+        <ol>
+          <li><b>School eerst.</b> Huiswerk af voordat je gaat editen. Het jaar halen staat niet ter discussie.</li>
+          <li><b>MOET is moet.</b> Elke dag alle MOET-doelen, ook op je drukste dag. Daar zijn ze klein genoeg voor.</li>
+          <li><b>Gemist = inhalen.</b> Een gemist MOET-doel komt de volgende dag bovenaan terug, en je streak gaat naar 0.</li>
+          <li><b>Bouwdag = twee stappen.</b> Op je vrije dag zet je twee stappen van je video, zodat hij op tijd online staat.</li>
+          <li><b>Zondag = review.</b> Kort in je dagboek: wat werkte, wat verander je.</li>
+        </ol>
+      </div>
+
+      <div class="card settings">
+        <h3>Meldingen</h3>
+        <p class="muted small">Werkt via de gratis app <b>ntfy</b> (iPhone en Android). Kies een geheim topic, abonneer je erop in de ntfy-app, en zie LEESMIJ stap C voor de automatische herinneringen.</p>
+        <label>Geheim topic <input id="setNtfy" placeholder="fav-xxxxxxxxxxxx" autocomplete="off" /></label>
+        <div class="row">
+          <button class="ghost-btn" id="genNtfy">Maak er een</button>
+          <button class="main-btn" id="saveNtfy">Opslaan</button>
+          <button class="ghost-btn" id="testNtfy">Test</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabbar -->
+    <nav class="tabbar">
+      <button class="tabbtn active" data-tab="home"><span>🏠</span>Home</button>
+      <button class="tabbtn" data-tab="plan"><span>📋</span>Plan</button>
+      <button class="tabbtn" data-tab="stats"><span>📈</span>Stats</button>
+      <button class="tabbtn" data-tab="goal"><span>🏡</span>Doel</button>
+    </nav>
+  </main>
+
+  <!-- Popups -->
+  <div class="toast" id="toast"></div>
+  <div class="celebrate hidden" id="celebrate">
+    <div class="celebrate-card">
+      <p class="eyebrow" id="celEyebrow">mijlpaal</p>
+      <h2 id="celTitle"></h2>
+      <p id="celText"></p>
+      <button class="main-btn" id="celClose">LET'S GO</button>
+    </div>
+  </div>
+  <canvas id="confetti"></canvas>
+
+  <script src="config.js"></script>
+  <script src="goals.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Stuurt elk uur (tussen 07:00 en 22:00) een herinnering via ntfy
+# zolang je MOET-doelen van vandaag nog niet af zijn.
+# Zet in GitHub: Settings > Secrets and variables > Actions > New secret
+#   NTFY_TOPIC = hetzelfde geheime topic als in de app
+#   APP_URL    = (optioneel) de link naar je app, dan opent de melding de app
+name: meldingen
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+jobs:
+  nag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/meldingen.js
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          APP_URL: ${{ secrets.APP_URL }}
