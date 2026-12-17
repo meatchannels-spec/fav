@@ -8,10 +8,10 @@ window.CONFIG = {
   handle: "@YTLuma",
 
   // Publieke stats (abonnees, views, uploads). Zie LEESMIJ.md stap D.
-  apiKey: "",        // LET OP: vul keys liever in de app in als je repo openbaar is
+  apiKey: "AIzaSyC_2XM03I_L0AkLXWU3LGFVxj5GBgLhr_Q", // werkt alleen op meatchannels-spec.github.io
 
   // Prive stats (kijkuren, Shorts views 90 d, inkomsten). Zie LEESMIJ.md stap D.
-  oauthClientId: "",
+  oauthClientId: "713561230387-kossi4t9tfcaeekfb3mhaq0pmjftasvb.apps.googleusercontent.com",
 
   // Startwaarden tot je kanaal gekoppeld is (Social Blade, 17 dec 2026)
   startSubs: 633000,
