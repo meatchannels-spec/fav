@@ -75,18 +75,19 @@ Je ING-transacties komen dan vanzelf in de Bank-tab (4x per dag, of als je op *N
    - Laat de browser de sleutel maken: er wordt een **.pem**-bestand gedownload. Noteer het **Application ID**.
    - Klik *Activate by linking accounts*, kies **ING (Nederland)** en log in. Zo is de app gratis (alleen jouw eigen rekeningen).
 2. **In de app**: Bank > *ING automatisch* > *Sleutels* > **Maak sleutel** > **Kopieer**.
-3. **GitHub**: repo `fav` > *Settings* > *Secrets and variables* > *Actions* > *New repository secret*, drie keer:
+3. **GitHub**: repo `fav` > *Settings* > *Secrets and variables* > *Actions* > *New repository secret*:
    - `EB_APP_ID` = het Application ID
    - `EB_PRIVATE_KEY` = de hele inhoud van het .pem-bestand (open het met Kladblok/TextEdit)
    - `BANK_KEY` = de sleutel die je in stap 2 kopieerde
-4. **GitHub token** (zodat de app de koppeling kan starten): github.com > je foto > *Settings* > *Developer settings* > *Personal access tokens* > *Fine-grained tokens* > *Generate new token*.
-   - Repository access: *Only select repositories* > `fav`.
-   - Permissions: **Actions: Read and write**, **Contents: Read-only**. Vervaldatum: zo lang als je wilt.
+4. **GitHub token** (zodat de app de koppeling kan starten en je data kan lezen): github.com > je foto > *Settings* > *Developer settings* > *Personal access tokens* > *Fine-grained tokens* > *Generate new token*.
+   - Repository access: *Only select repositories* > **`fav` en `fav-data`**.
+   - Permissions: **Actions: Read and write** en **Contents: Read and write**. Vervaldatum: zo lang als je wilt.
    - Plak de token in de app bij *GitHub token* en tik **Opslaan**.
+   - Zet dezelfde token ook in GitHub als vierde secret in `fav`: `DATA_TOKEN`.
 5. Tik op **Koppel ING**, log in bij ING en geef toestemming. Je komt terug in de app en na ±1 minuut staan je transacties erin.
 
 De koppeling is maximaal 180 dagen geldig (regel van de bank). Daarna zegt de app het en tik je opnieuw op *Koppel ING*.
 
-**Privé?** Ja. De repo is openbaar, dus alles wordt eerst versleuteld (AES-256) met jouw bank-sleutel en pas dan opgeslagen in de branch `bank-data`. Zonder die sleutel, die alleen op je telefoon en in de GitHub secrets staat, is het onleesbare tekst. De GitHub-log toont nooit bedragen of namen. Verlies je de sleutel, maak dan een nieuwe, zet hem in GitHub en koppel opnieuw.
+**Privé?** Ja. Je bankdata komt alleen in je **privé** repo `fav-data` (niet in de openbare `fav`), en ook daar alleen versleuteld (AES-256) met jouw bank-sleutel. Die sleutel staat alleen op je telefoon en in de GitHub secrets. In de openbare repo staat alleen code. De GitHub-log toont nooit bedragen of namen. Verlies je de sleutel, maak dan een nieuwe, zet hem in GitHub en koppel opnieuw.
 
 **Geen zin in de koppeling?** Download in Mijn ING je af- en bijschrijvingen als CSV en kies dat bestand in de Bank-tab onder *ING CSV importeren*.

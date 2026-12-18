@@ -5,7 +5,8 @@
 //
 //  Alles wat dit script opslaat wordt eerst versleuteld met BANK_KEY
 //  (AES-256-GCM). Alleen je telefoon heeft die sleutel ook. De repo is
-//  openbaar, dus er komt NOOIT onversleutelde bankdata in git of in de log.
+//  openbaar, dus de data gaat alleen naar je privé repo <naam>-data, en ook
+//  daar alleen versleuteld. Er komen nooit bedragen of namen in de log.
 //
 //  MODE=link  -> maakt een ING-inloglink (link.enc) die de app opent
 //  MODE=code  -> wisselt de code van ING in voor een sessie en haalt alles op

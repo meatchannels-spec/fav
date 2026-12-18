@@ -350,10 +350,11 @@
     const all = u8(str);
     return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: all.subarray(0, 12) }, await aesKey(), all.subarray(12))));
   }
+  // bankdata staat alleen in je privé repo <naam>-data (nooit in de openbare repo)
   async function getFile(f) {
-    const r = SY.pat
-      ? await fetch(`https://api.github.com/repos/${REPO}/contents/${f}?ref=bank-data&t=${Date.now()}`, { headers: { Authorization: "Bearer " + SY.pat, Accept: "application/vnd.github.raw" }, cache: "no-store" })
-      : await fetch(`https://raw.githubusercontent.com/${REPO}/bank-data/${f}?t=${Date.now()}`, { cache: "no-store" });
+    if (!SY.pat) throw new Error("vul eerst je GitHub token in");
+    const r = await fetch(`https://api.github.com/repos/${REPO}-data/contents/${f}?ref=bank-data&t=${Date.now()}`,
+      { headers: { Authorization: "Bearer " + SY.pat, Accept: "application/vnd.github.raw" }, cache: "no-store" });
     if (r.status === 404) return null;
     if (!r.ok) throw new Error("GitHub " + r.status);
     return decrypt(await r.text());
@@ -405,7 +406,7 @@
     return `✓ Laatst opgehaald bij ING: ${when}${till}${data.error ? " · laatste poging mislukt" : ""}`;
   }
   async function pull(showToast) {
-    if (!SY.key) { status(syncLine(null)); return; }
+    if (!SY.key || !SY.pat) { status(syncLine(null)); return; }
     try {
       const data = await getFile("bank.enc");
       status(syncLine(data));
@@ -426,7 +427,6 @@
   };
   $("#bkSync").onclick = async () => {
     if (!SY.key) { fx().toast("Eerst de sleutels invullen"); return; }
-    if (!SY.pat) { pull(true); return; }
     try {
       const t0 = Date.now(); await dispatch("sync"); status("ING wordt opgehaald... (± 1 minuut)");
       const d = await poll("bank.enc", t0); if (d) pull(true); else status("Duurt lang. Kijk later nog eens (of in GitHub > Actions).");
