@@ -43,8 +43,114 @@
       <div class="streak-pill" id="streakPill">🔥 <b id="streakNum">0</b></div>
     </header>
 
+    <!-- ===== BANK ===== -->
+    <section class="tab active" id="tab-bank">
+      <div class="bank-hero">
+        <p class="eyebrow">betaalrekening</p>
+        <div class="bank-bal" id="bkBalance">€0</div>
+        <p class="data-note" id="bkBalNote"></p>
+        <button class="pot-mini" id="bkPotMini">
+          <span>🏡 Spaarpot Zweden</span><b id="bkPotMiniAmt">€0</b>
+        </button>
+      </div>
+
+      <div class="month-nav">
+        <button class="icon-btn" id="bkPrev" aria-label="Vorige maand">‹</button>
+        <b id="bkMonth">maand</b>
+        <button class="icon-btn" id="bkNext" aria-label="Volgende maand">›</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><p>Kwam binnen</p><b class="in" id="bkIn">€0</b><small id="bkInN"></small></div>
+        <div class="kpi"><p>Ging eruit</p><b class="out" id="bkOut">€0</b><small id="bkOutN"></small></div>
+        <div class="kpi"><p>Over deze maand</p><b id="bkNet">€0</b><small id="bkNetNote"></small></div>
+        <div class="kpi"><p>Naar Zweden</p><b class="save" id="bkSaved">€0</b><small id="bkSavedNote"></small></div>
+      </div>
+
+      <div class="card">
+        <h3>Waar gaat je geld heen?</h3>
+        <ul class="cat-bars" id="bkCats"></ul>
+      </div>
+
+      <div class="card">
+        <h3>In vs. uit (6 maanden)</h3>
+        <div class="io-chart" id="bkChart"></div>
+        <div class="io-legend"><span class="lg in">binnen</span><span class="lg out">uit</span><span class="lg save">gespaard</span></div>
+      </div>
+
+      <div class="card pot" id="bkPotCard">
+        <p class="eyebrow">spaarrekening</p>
+        <div class="pot-head">
+          <h3 id="bkPotName">Huisje in Zweden</h3>
+          <span class="pill" id="bkPotPct">0%</span>
+        </div>
+        <div class="big-money"><span id="bkPotAmt">€0</span> <small id="bkPotTarget">/ €200.000</small></div>
+        <div class="bar"><div class="bar-fill" id="bkPotBar"></div></div>
+        <p class="muted small" id="bkPotInfo"></p>
+        <div class="row pot-btns">
+          <button class="main-btn" id="bkPotIn">+ Zet erin</button>
+          <button class="ghost-btn" id="bkPotOut">Haal eruit</button>
+        </div>
+        <details class="pot-set">
+          <summary>Spaarpot instellen</summary>
+          <label>Naam <input id="bkPotNameIn" /></label>
+          <label>Doelbedrag (€) <input type="number" inputmode="decimal" id="bkPotTargetIn" /></label>
+          <label>Ik wil per maand sparen (€) <input type="number" inputmode="decimal" id="bkPotMonthlyIn" /></label>
+          <label>Stond er al op (€) <input type="number" inputmode="decimal" id="bkPotStartIn" /></label>
+          <button class="main-btn wide" id="bkPotSave">Opslaan</button>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="tx-head">
+          <h3>Transacties</h3>
+          <div class="chips" id="bkFilter">
+            <button class="chip active" data-f="all">Alles</button>
+            <button class="chip" data-f="in">In</button>
+            <button class="chip" data-f="out">Uit</button>
+          </div>
+        </div>
+        <ul class="tx-list" id="bkTx"></ul>
+      </div>
+
+
+      <div class="card settings ing-card" id="bkIngCard">
+        <h3>🟧 ING automatisch</h3>
+        <p class="data-note" id="bkSyncStatus">Nog niet gekoppeld.</p>
+        <div class="row ing-btns">
+          <button class="main-btn" id="bkLink">Koppel ING</button>
+          <button class="ghost-btn" id="bkSync">⟳ Nu ophalen</button>
+        </div>
+        <details>
+          <summary class="small">Sleutels (eenmalig, zie LEESMIJ stap E)</summary>
+          <label>Bank-sleutel <small>(ook als GitHub secret BANK_KEY)</small>
+            <input id="bkKey" placeholder="tik op Maak sleutel" autocomplete="off" /></label>
+          <div class="row"><button class="ghost-btn" id="bkGenKey">Maak sleutel</button><button class="ghost-btn" id="bkCopyKey">Kopieer</button></div>
+          <label>GitHub token <small>(fine-grained, zie LEESMIJ stap E)</small>
+            <input id="bkPat" placeholder="github_pat_..." autocomplete="off" /></label>
+          <button class="main-btn wide" id="bkKeySave">Opslaan</button>
+        </details>
+      </div>
+
+      <details class="card settings">
+        <summary>ING CSV importeren & instellingen</summary>
+        <p class="muted small"><b>Zo haal je je ING-transacties op:</b> log in op <b>mijn.ing.nl</b> (op een computer), open je betaalrekening, kies <b>Downloaden</b> (of "Af- en bijschrijvingen downloaden"), kies een periode en formaat <b>Kommagescheiden CSV</b> of <b>Puntkommagescheiden CSV</b>. Zet het bestand op je telefoon en kies het hieronder. Dubbele transacties worden overgeslagen.</p>
+        <label class="main-btn file-btn wide">ING CSV kiezen<input type="file" id="bkImport" accept=".csv,text/csv,text/plain" hidden /></label>
+        <p class="data-note" id="bkImportNote"></p>
+        <hr />
+        <label>Saldo betaalrekening bij de start (€) <input type="number" inputmode="decimal" id="bkStartIn" /></label>
+        <button class="main-btn wide" id="bkStartSave">Opslaan</button>
+        <hr />
+        <div class="row">
+          <button class="ghost-btn" id="bkExport">Backup geld</button>
+          <label class="ghost-btn file-btn">Backup terugzetten<input type="file" id="bkRestore" accept="application/json" hidden /></label>
+        </div>
+      </details>
+
+      <button class="fab" id="bkAdd" aria-label="Transactie toevoegen">+</button>
+    </section>
+
     <!-- ===== HOME ===== -->
-    <section class="tab active" id="tab-home">
+    <section class="tab" id="tab-home">
       <div class="today">
         <div class="today-head">
           <div>
@@ -226,12 +332,36 @@
 
     <!-- Tabbar -->
     <nav class="tabbar">
-      <button class="tabbtn active" data-tab="home"><span>🏠</span>Home</button>
+      <button class="tabbtn active" data-tab="bank"><span>💶</span>Bank</button>
+      <button class="tabbtn" data-tab="home"><span>🏠</span>Home</button>
       <button class="tabbtn" data-tab="plan"><span>📋</span>Plan</button>
       <button class="tabbtn" data-tab="stats"><span>📈</span>Stats</button>
       <button class="tabbtn" data-tab="goal"><span>🏡</span>Doel</button>
     </nav>
   </main>
+
+  <!-- Transactie-scherm -->
+  <div class="sheet-wrap hidden" id="bkSheet">
+    <div class="sheet">
+      <div class="sheet-grip"></div>
+      <h3 id="bkSheetTitle">Nieuwe transactie</h3>
+      <div class="seg" id="bkType">
+        <button data-t="out" class="active">Uit</button>
+        <button data-t="in">In</button>
+        <button data-t="save">Naar Zweden</button>
+        <button data-t="withdraw">Uit spaarpot</button>
+      </div>
+      <input class="amt-in" type="text" inputmode="decimal" id="bkAmt" placeholder="€ 0,00" autocomplete="off" />
+      <div class="chips cats" id="bkCatChips"></div>
+      <input id="bkNote" placeholder="Omschrijving (bijv. Albert Heijn)" autocomplete="off" />
+      <input type="date" id="bkDate" />
+      <div class="row sheet-btns">
+        <button class="ghost-btn del-btn hidden" id="bkDel">Verwijderen</button>
+        <button class="ghost-btn" id="bkCancel">Annuleren</button>
+        <button class="main-btn" id="bkSave">Opslaan</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Popups -->
   <div class="toast" id="toast"></div>
@@ -248,5 +378,6 @@
   <script src="config.js"></script>
   <script src="goals.js"></script>
   <script src="app.js"></script>
+  <script src="bank.js"></script>
 </body>
 </html>

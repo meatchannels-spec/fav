@@ -1,0 +1,53 @@
+# Haalt je ING-transacties automatisch op via Enable Banking (4x per dag).
+# Alles wordt versleuteld opgeslagen in de branch bank-data; alleen je
+# telefoon kan het lezen. Zie LEESMIJ stap E voor de secrets:
+#   EB_APP_ID, EB_PRIVATE_KEY, BANK_KEY
+#   DATA_TOKEN (token met schrijfrechten op je privé repo <naam>-data).
+# De data gaat ALLEEN naar die privé repo, nooit naar deze openbare repo.
+name: bank
+on:
+  schedule:
+    - cron: "23 5,11,16,20 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "sync, link of code (de app vult dit in)"
+        default: "sync"
+      payload:
+        description: "versleuteld (de app vult dit in)"
+        default: ""
+concurrency:
+  group: bank
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    env:
+      DATA_REPO: ${{ github.repository }}-data
+      DATA_TOKEN: ${{ secrets.DATA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versleutelde bankdata ophalen (privé repo)
+        run: |
+          if [ -z "$DATA_TOKEN" ]; then echo "DATA_TOKEN ontbreekt (LEESMIJ stap E). Niets gedaan."; exit 1; fi
+          mkdir -p data
+          if git fetch --depth 1 "https://x-access-token:${DATA_TOKEN}@github.com/${DATA_REPO}.git" bank-data 2>/dev/null; then git archive FETCH_HEAD | tar -x -C data; fi
+      - name: ING ophalen
+        run: node tools/bank-sync.mjs
+        env:
+          EB_APP_ID: ${{ secrets.EB_APP_ID }}
+          EB_PRIVATE_KEY: ${{ secrets.EB_PRIVATE_KEY }}
+          BANK_KEY: ${{ secrets.BANK_KEY }}
+          MODE: ${{ inputs.mode || 'sync' }}
+          PAYLOAD: ${{ inputs.payload }}
+          REDIRECT_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - name: Versleuteld opslaan (branch bank-data)
+        run: |
+          cd out
+          ls *.enc >/dev/null 2>&1 || { echo "niets op te slaan"; exit 0; }
+          git init -q -b bank-data
+          git add -A
+          git -c user.name=bank-bot -c user.email=bank-bot@users.noreply.github.com commit -qm "bankdata (versleuteld)"
+          git push -qf "https://x-access-token:${DATA_TOKEN}@github.com/${DATA_REPO}.git" bank-data
