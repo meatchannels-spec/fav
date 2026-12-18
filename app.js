@@ -786,6 +786,9 @@
     if (!$("#app").classList.contains("hidden") && S.stats.updated && Date.now() - S.stats.updated > 30 * 6e4) refreshStats(true);
   });
 
+  // gedeeld met bank.js (geluid, confetti, meldingen)
+  window.FX = { toast, celebrate, rain, burst, sfx };
+
   // ---------- boot ----------
   renderStreak();
   if (handleRedirect()) { $("#start").classList.add("hidden"); $("#app").classList.remove("hidden"); renderAll(); showTab("stats"); refreshStats(false); }

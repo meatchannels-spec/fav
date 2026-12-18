@@ -1,8 +1,8 @@
 // Service worker: zorgt dat de app offline werkt.
 // Online haalt hij altijd de nieuwste versie op, dus na het uploaden van
 // wijzigingen zie je ze meteen (eventueel na 1x herladen).
-const CACHE = "fav-v1";
-const FILES = ["./", "index.html", "style.css", "app.js", "goals.js", "config.js", "manifest.json", "img/start.jpg", "icons/icon-192.png"];
+const CACHE = "fav-v2";
+const FILES = ["./", "index.html", "style.css", "app.js", "bank.js", "goals.js", "config.js", "manifest.json", "img/start.jpg", "icons/icon-192.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", (e) => {
