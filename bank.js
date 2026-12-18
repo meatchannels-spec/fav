@@ -134,9 +134,9 @@
     $("#bkPotTarget").textContent = "/ " + eur0(p.target);
     $("#bkPotPct").textContent = pct.toFixed(pct < 10 ? 1 : 0).replace(".", ",") + "%";
     $("#bkPotBar").style.width = Math.max(pct, 0.6) + "%";
-    // tempo: gemiddelde van de laatste 3 maanden
+    // tempo: gemiddelde van deze en de vorige 2 maanden
     const now = monthKey(dayKey());
-    const avg = [1, 2, 3].map((i) => monthSums(shiftMonth(now, -i)).save).reduce((a, b) => a + b, 0) / 3;
+    const avg = [0, 1, 2].map((i) => monthSums(shiftMonth(now, -i)).save).reduce((a, b) => a + b, 0) / 3;
     const rate = B.pot.monthly || avg, left = Math.max(0, p.target - pot);
     let info = left <= 0 ? "Doel gehaald. Zweden, here we come. 🇸🇪" : `Nog ${eur0(left)} te gaan.`;
     if (left > 0 && rate > 0) {
